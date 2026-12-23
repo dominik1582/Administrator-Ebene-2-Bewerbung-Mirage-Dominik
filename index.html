@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<title>Bewerbung als Administrator Ebene 2 | Mirage DE01</title>
+
+<style>
+:root {
+  --bg: #070b14;
+  --panel: #0d1422;
+  --blue: #2788ff;
+  --white: #f4f8ff;
+  --muted: #a8b5c9;
+  --line: rgba(130,177,235,.2);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(39,136,255,.16), transparent 38%),
+    radial-gradient(ellipse at 5% 75%, rgba(39,136,255,.08), transparent 34%);
+  z-index: -1;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(7,11,20,.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  max-width: 1050px;
+  margin: auto;
+  padding: 17px 24px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+
+nav span { color: var(--blue); }
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 65px 24px 80px;
+}
+
+.hero {
+  padding: 42px 0 58px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:after {
+  content: "DE01";
+  position: absolute;
+  right: 0;
+  top: -35px;
+  font-size: clamp(7rem,22vw,15rem);
+  font-weight: 950;
+  letter-spacing: -.08em;
+  color: rgba(39,136,255,.055);
+  pointer-events: none;
+}
+
+.kicker {
+  color: #7ebaff;
+  font-size: .76rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 850;
+}
+
+h1 {
+  font-size: clamp(2.5rem,7vw,5rem);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  margin: 15px 0;
+  position: relative;
+  z-index: 1;
+}
+
+h1 span { color: var(--blue); }
+
+h2 {
+  font-size: clamp(1.7rem,4vw,2.4rem);
+  margin: 0 0 22px;
+  letter-spacing: -.035em;
+}
+
+section {
+  margin: 58px 0;
+  scroll-margin-top: 85px;
+}
+
+.panel, .qa {
+  background: linear-gradient(145deg,rgba(16,27,45,.96),rgba(10,16,28,.97));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform .25s,border-color .25s;
+}
+
+.panel:hover, .qa:hover {
+  transform: translateY(-3px);
+  border-color: rgba(39,136,255,.55);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.detail {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(5,10,19,.35);
+  min-width: 0;
+}
+
+.detail small {
+  display: block;
+  color: var(--muted);
+  font-size: .78rem;
+  margin-bottom: 3px;
+}
+
+.detail strong { overflow-wrap: anywhere; }
+
+.qa { margin: 13px 0; }
+
+.qa h3 {
+  font-size: 1.02rem;
+  margin: 0 0 10px;
+}
+
+.qa p, .panel p {
+  color: #d2dceb;
+  margin: 0;
+}
+
+.answer {
+  border-left: 3px solid var(--blue);
+  padding-left: 17px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg,var(--blue),#8bd3ff);
+  z-index: 10;
+}
+
+@media(max-width:650px) {
+  main { padding: 42px 17px 60px; }
+  .details { grid-template-columns: 1fr; }
+  .panel, .qa { padding: 19px; }
+  section { margin: 44px 0; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *,*:before,*:after { transition: none!important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bar" id="bar"></div>
+
+<header>
+  <nav>MIRAGE <span>DE01</span></nav>
+</header>
+
+<main>
+
+<section class="hero reveal">
+  <div class="kicker">Bewerbung</div>
+  <h1>
+    Bewerbung als Administrator<br>
+    <span>Ebene 2 | Mirage DE01</span>
+  </h1>
+</section>
+
+<section id="ooc" class="reveal">
+<h2>OOC Informationen</h2>
+
+<div class="panel details">
+
+  <div class="detail">
+    <small>Vorname (freiwillige Angabe)</small>
+    <strong>Dominik</strong>
+  </div>
+
+  <div class="detail">
+    <small>Dein Alter</small>
+    <strong>17</strong>
+  </div>
+
+  <div class="detail">
+    <small>Zeitzone</small>
+    <strong>Mez</strong>
+  </div>
+
+  <div class="detail">
+    <small>Durchschnittliche Onlinezeit pro Tag</small>
+    <strong>3-6 std</strong>
+  </div>
+
+  <div class="detail">
+    <small>Dein Discord</small>
+    <strong>shadowforgeowner</strong>
+  </div>
+
+</div>
+</section>
+
+<section id="game" class="reveal">
+<h2>Game Informationen</h2>
+
+<div class="panel details">
+
+  <div class="detail">
+    <small>IC Vor- & Nachname</small>
+    <strong>Dominik Hochdruck</strong>
+  </div>
+
+  <div class="detail">
+    <small>Level</small>
+    <strong>3</strong>
+  </div>
+
+  <div class="detail">
+    <small>Deine ID</small>
+    <strong>1582</strong>
+  </div>
+
+  <div class="detail">
+    <small>Administrative Vorstrafen</small>
+    <strong>N/A</strong>
+  </div>
+
+</div>
+</section>
+
+<section id="weitere" class="reveal">
+<h2>Weitere Informationen</h2>
+
+<article class="qa">
+<h3>Was motiviert dich, den Schritt zum Administrator Ebene 2 zu wagen?</h3>
+<p class="answer">
+Ich möchte gerne mehr Verantwortung übernehmen und das Team aktiv unterstützen. Mir liegt es am Herzen, dass sich die Spieler auf dem Server wohlfühlen und bei Fragen oder Problemen immer jemanden haben, an den sie sich wenden können. Die Arbeit als Administrator interessiert mich sehr, da ich gerne helfe und auch bereit bin, Neues dazuzulernen. Außerdem möchte ich meine Fähigkeiten weiterentwickeln und mit der Zeit immer mehr Erfahrung sammeln.
+</p>
+</article>
+
+<article class="qa">
+<h3>Für welche Position bewirbst du dich?</h3>
+<p class="answer">
+Ich bewerbe mich als Administrator Ebene 2.
+</p>
+</article>
+
+<article class="qa">
+<h3>Welche Erfahrungen bringst du mit, die dich für diese Rolle qualifizieren?</h3>
+<p class="answer">
+Ich würde mich als zuverlässige und offene Person beschreiben, die gut mit anderen Menschen umgehen kann. Auch in stressigen Situationen versuche ich ruhig zu bleiben und einen klaren Kopf zu bewahren. Mir ist es wichtig, mir immer beide Seiten anzuhören, bevor ich mir eine Meinung bilde oder eine Entscheidung treffe. Außerdem bin ich motiviert, mich in neue Aufgaben einzuarbeiten und ständig dazuzulernen.
+</p>
+</article>
+
+<article class="qa">
+<h3>In welchen Bereichen möchtest du dich noch weiterentwickeln?</h3>
+<p class="answer">
+Ich möchte die Arbeit im Admin-Team besser kennenlernen und mehr Erfahrung im Umgang mit Supportfällen sammeln. Besonders bei schwierigeren Situationen möchte ich dazulernen, um mit der Zeit selbstständiger, schneller und trotzdem fair handeln und Entscheidungen treffen zu können.
+</p>
+</article>
+
+<article class="qa">
+<h3>Wie würdest du mit einem schwierigen Spieler im Live-Support umgehen?</h3>
+<p class="answer">
+Ich würde mir zuerst die Situation anhören und versuchen, beide Seiten zu verstehen. Dabei würde ich ruhig bleiben, mich an die Serverregeln halten und gemeinsam mit den Spielern nach einer fairen Lösung suchen.
+</p>
+</article>
+
+<article class="qa">
+<h3>Was ist dir persönlich bei deiner Arbeit im Team besonders wichtig?</h3>
+<p class="answer">
+Mir ist wichtig, dass man im Team gut zusammenarbeitet und respektvoll miteinander umgeht. Bei Problemen sollte man offen miteinander sprechen und gemeinsam eine Lösung finden. Außerdem sollte jeder zuverlässig sein und auch mit Kritik umgehen können.
+</p>
+</article>
+
+<article class="qa">
+<h3>Bist du bereit, dein RP-Leben zugunsten der Admin-Tätigkeit zurückzustellen?</h3>
+<p class="answer">
+Ja, bin dazu bereit
+</p>
+</article>
+
+<article class="qa">
+<h3>Wärst du bereit, dein Unternehmen bzw. dein Haus aufzugeben? (Der Besitz eines Unternehmens ist während der Admin-Tätigkeit eingeschränkt)</h3>
+<p class="answer">
+Ja, würde ich machen
+</p>
+</article>
+
+</section>
+
+</main>
+
+<script>
+const bar = document.getElementById('bar');
+
+function update() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+}
+
+addEventListener('scroll', update, {passive:true});
+update();
+
+const observer = new IntersectionObserver(entries =>
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  }),
+  {threshold:.1}
+);
+
+document.querySelectorAll('.reveal').forEach(el =>
+  observer.observe(el)
+);
+</script>
+
+</body>
+</html>
